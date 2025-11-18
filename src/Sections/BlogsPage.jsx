@@ -1,19 +1,25 @@
 
 
+
+
 import React, { useState } from "react";
 import { Trash2 } from "lucide-react";
+
+// Import blog images
+import blog1Img from "../assets/UIux.dfd9118771d997e340d6.webp";
+import blog2Img from "../assets/webdev.46792be54dda855c93d1.webp";
 
 const BlogsPage = ({ goBack }) => {
   const [blogs, setBlogs] = useState([
     {
       id: 1,
-      img: "src/assets/UIux.dfd9118771d997e340d6.webp",
+      img: blog1Img,
       title: "Why React Remains the Most Popular Frontend Library in 2025",
       desc: "In the ever-evolving world of web development, trends come and go, but React has consistently held its ground as the leading..."
     },
     {
       id: 2,
-      img: "src/assets/webdev.46792be54dda855c93d1.webp",
+      img: blog2Img,
       title: "Unlocking ROI: How Strategic Application Development Drives Business Growth",
       desc: "Strategic application development is a disciplined approach where every technical decision maps back to business objectives..."
     }
@@ -97,7 +103,7 @@ const BlogsPage = ({ goBack }) => {
                 value={blog.img}
                 onChange={(e) => updateBlog(idx, "img", e.target.value)}
                 className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                placeholder="Image URL"
+                placeholder="Image URL or imported path"
               />
             </div>
 
@@ -134,13 +140,6 @@ const BlogsPage = ({ goBack }) => {
 
 export default BlogsPage;
 
-
-
-
-
-
-
-
 // import React, { useState } from "react";
 // import { Trash2 } from "lucide-react";
 
@@ -148,20 +147,19 @@ export default BlogsPage;
 //   const [blogs, setBlogs] = useState([
 //     {
 //       id: 1,
-//       img: "https://via.placeholder.com/400x250",
+//       img: "src/assets/UIux.dfd9118771d997e340d6.webp",
 //       title: "Why React Remains the Most Popular Frontend Library in 2025",
 //       desc: "In the ever-evolving world of web development, trends come and go, but React has consistently held its ground as the leading..."
 //     },
 //     {
 //       id: 2,
-//       img: "https://via.placeholder.com/400x250",
+//       img: "src/assets/webdev.46792be54dda855c93d1.webp",
 //       title: "Unlocking ROI: How Strategic Application Development Drives Business Growth",
 //       desc: "Strategic application development is a disciplined approach where every technical decision maps back to business objectives..."
 //     }
 //   ]);
 
-//   const addBlog = () =>
-//     setBlogs([...blogs, { id: Date.now(), img: "", title: "", desc: "" }]);
+//   const addBlog = () => setBlogs([...blogs, { id: Date.now(), img: "", title: "", desc: "" }]);
 
 //   const updateBlog = (idx, key, value) => {
 //     const updated = [...blogs];
@@ -178,6 +176,7 @@ export default BlogsPage;
 
 //   return (
 //     <div className="p-6 max-w-7xl mx-auto space-y-8">
+//       {/* Header */}
 //       <div className="flex justify-between items-center mb-4">
 //         <h1 className="text-2xl font-bold text-gray-800">Blogs CMS</h1>
 //         <div className="flex gap-2">
@@ -198,6 +197,7 @@ export default BlogsPage;
 //         </div>
 //       </div>
 
+//       {/* Add Blog Button */}
 //       <div className="flex justify-end mb-4">
 //         <button
 //           onClick={addBlog}
@@ -207,6 +207,7 @@ export default BlogsPage;
 //         </button>
 //       </div>
 
+//       {/* Blogs Grid */}
 //       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 //         {blogs.map((blog, idx) => (
 //           <div
@@ -214,6 +215,7 @@ export default BlogsPage;
 //             className="relative border rounded-2xl shadow-lg hover:shadow-2xl transition bg-white flex flex-col"
 //             style={{ width: "360px", minHeight: "520px" }}
 //           >
+//             {/* Delete Blog */}
 //             <button
 //               onClick={() => deleteBlog(idx)}
 //               className="absolute top-3 right-3 bg-red-500 hover:bg-red-600 text-white p-2 rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition flex items-center justify-center"
@@ -222,18 +224,24 @@ export default BlogsPage;
 //               <Trash2 className="w-4 h-4" />
 //             </button>
 
+//             {/* Image Input + Preview */}
 //             <div className="border-b p-4 flex flex-col items-center mb-3 bg-gray-50 w-full h-64 rounded-t-2xl">
-//               <img
-//                 alt={blog.title}
-//                 className="w-full h-48 object-cover rounded-md shadow-sm mb-2"
-//               />
+//               {blog.img && (
+//                 <img
+//                   src={blog.img}
+//                   alt={blog.title || "Blog Image"}
+//                   className="w-full h-48 object-cover rounded-md shadow-sm mb-2"
+//                 />
+//               )}
 //               <input
 //                 value={blog.img}
 //                 onChange={(e) => updateBlog(idx, "img", e.target.value)}
 //                 className="border p-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-indigo-400"
+//                 placeholder="Image URL"
 //               />
 //             </div>
 
+//             {/* Title Input */}
 //             <div className="border-t p-4 bg-gray-50 mb-3">
 //               <input
 //                 value={blog.title}
@@ -243,6 +251,7 @@ export default BlogsPage;
 //               />
 //             </div>
 
+//             {/* Description Input */}
 //             <div className="border-t p-4 bg-gray-50 flex-grow rounded-b-2xl">
 //               <textarea
 //                 value={blog.desc}
@@ -252,6 +261,7 @@ export default BlogsPage;
 //               />
 //             </div>
 
+//             {/* Blog ID */}
 //             <div className="text-xs text-gray-400 mt-2 text-right p-2">
 //               Blog ID: {blog.id}
 //             </div>
@@ -263,3 +273,5 @@ export default BlogsPage;
 // };
 
 // export default BlogsPage;
+
+
